@@ -19,12 +19,12 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
+    "allure-commandline": "^2.46.2",
     "allure-playwright": "^3.15.0",
     "mkdirp": "^3.0.1",
     "rimraf": "^6.1.4"
   },
   "dependencies": {
-    "allure-commandline": "^2.46.2",
     "playwright": "^1.65.1"
   }
 }
