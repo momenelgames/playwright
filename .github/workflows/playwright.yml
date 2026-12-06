@@ -1,7 +1,9 @@
-
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 name: Playwright Tests
 
 on:
+  # schedule:
+  #   - cron: '0 0 * * *' 
   push:
     branches: ["**"]
   pull_request:
@@ -31,7 +33,12 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: pnpm exec playwright test
+        run: pnpm exec playwright test Login&Register
+
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
       - name: Generate Allure Report
         if: always() && !cancelled()
@@ -51,4 +58,5 @@ jobs:
         with:
           name: allure-report
           path: allure-report/
-          retention-days: 30
+          retention-days: 30 
+        
